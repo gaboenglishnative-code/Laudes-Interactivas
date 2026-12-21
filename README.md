@@ -134,8 +134,70 @@ Cómo se añade una canción nueva:
    -24 menos el volumen medido
    (`ffmpeg -i entrada.mp3 -af ebur128 -f null -`).
 
+### Cantos del Camino listos para subir
+
+Estos salmos y cánticos tienen canto en el Resucitó y ya están
+enlazados en `AUDIOS_PREDETERMINADOS`. Solo falta el mp3: se sube a
+`audios/` con el nombre de la primera columna y la app lo usa sola. Si
+el archivo no está, el salmo se lee con la voz, como siempre.
+
+Resucitó numera como la Biblia hebrea y pone entre paréntesis la
+numeración de la liturgia: "Sal 65 (64)" es aquí el Salmo 64.
+
+| Archivo | Pieza de la liturgia | Canto del Resucitó |
+|---|---|---|
+| salmo-64.mp3 | Laudes · Salmo 64 | A ti, Señor, se debe la alabanza |
+| salmo-83.mp3 | Laudes · Salmo 83 | Qué amables son tus moradas |
+| salmo-86.mp3 | Laudes · Salmo 86 | Sión, madre de todos los pueblos |
+| salmo-92.mp3 | Laudes · Salmo 92 | Viene el Señor |
+| salmo-142.mp3 | Laudes · Salmo 142 | Tú que eres fiel |
+| salmo-148.mp3 | Laudes · Salmo 148 | Alabad al Señor en el cielo |
+| cantico-isaias-12.mp3 | Laudes · Is 12, 1-6 | Gritad jubilosos |
+| salmo-10.mp3 | Vísperas · Salmo 10 | Si me he refugiado en el Señor |
+| salmo-15.mp3 | Vísperas · Salmo 15 | Me enseñarás el camino de la vida |
+| salmo-31.mp3 | Vísperas · Salmo 31 | Te he manifestado mi pecado |
+| salmo-109.mp3 | Vísperas · Salmo 109 | Dice el Señor a mi Señor |
+| salmo-113a.mp3 | Vísperas · Salmo 113 A | Cuando Israel salió de Egipto |
+| salmo-115.mp3 | Vísperas · Salmo 115 | Amo al Señor |
+| salmo-121.mp3 | Vísperas · Salmo 121 | Por el amor de mis amigos |
+| salmo-122.mp3 | Vísperas · Salmo 122 | A ti levanto mis ojos |
+| salmo-125.mp3 | Vísperas · Salmo 125 | Cuando el Señor |
+| salmo-126.mp3 | Vísperas · Salmo 126 | Si el Señor no construye la casa |
+| salmo-129.mp3 | Vísperas · Salmo 129 | De profundis |
+| salmo-130.mp3 | Vísperas · Salmo 130 | Oh Señor, mi corazón ya no es ambicioso |
+| salmo-136.mp3 | Vísperas · Salmo 136, 1-6 | Babilonia criminal |
+| salmo-137.mp3 | Vísperas · Salmo 137 | Delante de los ángeles |
+| salmo-140.mp3 | Vísperas · Salmo 140 | Te estoy llamando, Señor |
+| salmo-141.mp3 | Vísperas · Salmo 141 | A ti, Señor, en mi clamor imploro |
+| magnificat.mp3 | Vísperas · Cántico de María | Magníficat |
+| cantico-efesios-1.mp3 | Vísperas · Ef 1, 3-10 | Bendito sea Dios |
+| cantico-filipenses-2.mp3 | Vísperas · Flp 2, 6-11 | Himno a la kénosis |
+| cantico-apocalipsis-4-5.mp3 | Vísperas · Ap 4, 11; 5, 9-10.12 | Eres digno de tomar el libro |
+
+No se enlazaron (para decidir a oído): los salmos que en Vísperas
+vienen partidos en I y II (26, 33, 44, 138), porque la regla de arriba
+es no poner una canción entera en una parte; el Salmo 42 de Laudes, que
+"Como la cierva" (ya incluida para el 41) también canta; y el Salmo 107,
+cuya primera mitad es igual a "Quiero cantar" (ya incluida para el 56).
+
 Quien prefiera oír esos salmos leídos puede apagarlo en Ajustes:
 "Cantar los salmos y cánticos que tienen canción incluida".
+
+## Leer uno mismo, karaoke y tiempo para las intenciones
+
+- **Dos formas de rezar.** Al tocar una hora, la app pregunta: "Con voz
+  guiada" (paso a paso, como siempre) o "Leer yo mismo" (toda la hora en
+  una página, como en el breviario, sin voz). La última elegida queda de
+  primera.
+- **Karaoke.** Con la voz guiada, la palabra que se está diciendo se
+  marca en rojo y lo ya dicho queda en tinta plena (`karaoke.js`). Con
+  la voz preparada del día se estima por el tiempo del mp3; con la voz
+  del sistema, el navegador avisa palabra por palabra. Cuando le toca a
+  uno responder, se marcan las palabras que el micrófono ya le oyó.
+- **Intenciones libres.** En las Preces ("Se pueden añadir algunas
+  intenciones libres") salen botones de 5, 10 y 15 minutos. Al acabarse
+  suena una campanita y la oración sigue sola. "Saltar" sigue sin
+  temporizador. Mientras corre, la pantalla no se apaga.
 
 ## Reconocimiento de voz (manos libres)
 

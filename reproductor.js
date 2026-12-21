@@ -185,7 +185,16 @@
     } catch (e) { desbloqueado = false; }
   }
 
+  // Por dónde va el audio que está sonando (para el resaltado tipo
+  // karaoke). null si no hay nada sonando o todavía no se sabe cuánto dura.
+  function progreso() {
+    if (!actual || !el) return null;
+    const d = el.duration;
+    if (!d || !isFinite(d)) return null;
+    return { actual: el.currentTime, duracion: d };
+  }
+
   window.Reproductor = {
-    reproducir, detener, pausar, reanudar, estaInterrumpido, estaSonando, desbloquear
+    reproducir, detener, pausar, reanudar, estaInterrumpido, estaSonando, desbloquear, progreso
   };
 })();

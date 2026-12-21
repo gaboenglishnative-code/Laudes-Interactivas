@@ -82,7 +82,7 @@ Object.defineProperty(window.navigator, 'serviceWorker', {
 });
 
 // --- Cargar los scripts en el mismo orden que la página ---
-for (const f of ['liturgia.js', 'voz-comun.js', 'reproductor.js', 'voz-previa.js', 'voz-fish.js', 'app.js']) {
+for (const f of ['liturgia.js', 'voz-comun.js', 'reproductor.js', 'voz-previa.js', 'voz-fish.js', 'karaoke.js', 'app.js']) {
   window.eval(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
 }
 
@@ -97,6 +97,9 @@ for (const f of ['liturgia.js', 'voz-comun.js', 'reproductor.js', 'voz-previa.js
 
   // Laudes es el segundo botón.
   botones[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  // Antes de empezar, la app pregunta cómo rezar: con voz guiada.
+  window.document.getElementById('btn-modo-guiado')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 300));
 
   // Los primeros pasos son títulos, que no se leen. Se avanza hasta
@@ -139,6 +142,8 @@ for (const f of ['liturgia.js', 'voz-comun.js', 'reproductor.js', 'voz-previa.js
   campo.dispatchEvent(new window.Event('change'));
 
   [...window.document.querySelectorAll('#lista-horas .hora-item')][1]
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  window.document.getElementById('btn-modo-guiado')
     .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 1500));
 

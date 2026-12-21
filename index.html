@@ -21,6 +21,7 @@
 <script src="reproductor.js" defer></script>
 <script src="voz-previa.js" defer></script>
 <script src="voz-fish.js" defer></script>
+<script src="karaoke.js" defer></script>
 </head>
 <body>
 
@@ -73,6 +74,44 @@
       <p class="opciones-sub">Elige la que corresponda donde estás:</p>
       <nav id="lista-opciones" class="lista-horas" aria-label="Celebraciones del día"></nav>
       <button id="btn-volver-opciones" type="button" class="btn-texto">Volver al índice</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA: CÓMO REZAR (voz guiada o leer uno mismo) -->
+  <section id="pantalla-modo" class="pantalla" hidden>
+    <div class="modo-caja">
+      <p class="portada-eyebrow" id="modo-hora">Laudes</p>
+      <p class="modo-titulo">¿Cómo quieres rezar?</p>
+      <nav class="lista-horas" aria-label="Forma de rezar">
+        <button id="btn-modo-guiado" type="button" class="hora-item">
+          <span class="hora-texto">
+            <span class="hora-nombre">Con voz guiada</span>
+            <span class="hora-memento">La app lee contigo paso a paso y te deja responder</span>
+          </span>
+          <span class="hora-flecha" aria-hidden="true">→</span>
+        </button>
+        <button id="btn-modo-leer" type="button" class="hora-item">
+          <span class="hora-texto">
+            <span class="hora-nombre">Leer yo mismo</span>
+            <span class="hora-memento">Todo el texto en una página, como en el breviario, sin voz</span>
+          </span>
+          <span class="hora-flecha" aria-hidden="true">→</span>
+        </button>
+      </nav>
+      <button id="btn-volver-modo" type="button" class="btn-texto">Volver al índice</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA: LEER UNO MISMO -->
+  <section id="pantalla-lectura" class="pantalla" hidden>
+    <header class="oracion-encabezado lectura-encabezado">
+      <button id="btn-salir-lectura" type="button" class="btn-icono" aria-label="Salir">✕</button>
+      <h2 id="lectura-titulo">Laudes</h2>
+      <span class="btn-icono" aria-hidden="true"></span>
+    </header>
+    <article id="lectura-cuerpo" class="lectura-cuerpo"></article>
+    <div class="lectura-fin">
+      <button id="btn-fin-lectura" type="button" class="btn-primario">Volver al índice</button>
     </div>
   </section>
 
@@ -144,6 +183,8 @@
           <button id="btn-quitar-audio" type="button" class="btn-link">Quitar</button>
         </div>
       </div>
+
+      <div id="panel-temporizador" class="panel-temporizador" hidden></div>
 
       <div id="pieza-asignar" class="pieza-asignar" hidden>
         <button id="btn-asignar-audio" type="button" class="btn-link">🎵 Lo tengo en formato canción — asignar audio</button>

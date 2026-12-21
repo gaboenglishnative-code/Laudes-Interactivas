@@ -1,4 +1,4 @@
-const CACHE = 'modo-rezar-v10';
+const CACHE = 'modo-rezar-v11';
 
 const ARCHIVOS_SHELL = [
   './',
@@ -10,6 +10,7 @@ const ARCHIVOS_SHELL = [
   './reproductor.js',
   './voz-previa.js',
   './voz-fish.js',
+  './karaoke.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -36,6 +37,10 @@ self.addEventListener('activate', (evento) => {
 });
 
 self.addEventListener('fetch', (evento) => {
+  // Solo se guardan descargas normales (GET). Las consultas de "¿ya
+  // existe este audio?" (HEAD) van directo a la red.
+  if (evento.request.method !== 'GET') return;
+
   const url = new URL(evento.request.url);
 
   // El texto de la liturgia cambia cada día: siempre ir a la red.

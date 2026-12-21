@@ -603,3 +603,122 @@ input:focus-visible {
   flex-direction: column;
   gap: 10px;
 }
+
+/* ---------- Resaltado tipo karaoke ---------- */
+/* La palabra que la voz está diciendo se marca en rojo de rúbrica con un
+   subrayado, y lo ya dicho queda en tinta plena; lo que falta, más
+   tenue. Así se ve por dónde va, como las letras en Spotify. */
+.oracion-texto.karaoke .kp {
+  color: var(--tinta-tenue);
+  transition: color 0.25s ease;
+  border-radius: 2px;
+}
+.oracion-texto.karaoke .kp-dicha { color: var(--tinta); }
+.oracion-texto.karaoke .kp-actual {
+  color: var(--rubrica);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+/* Mientras no ha empezado nada, el texto se ve normal (no todo gris). */
+.oracion-texto.karaoke:not(:has(.kp-dicha, .kp-actual)) .kp { color: var(--tinta); }
+@media (prefers-reduced-motion: reduce) {
+  .oracion-texto.karaoke .kp { transition: none; }
+}
+
+/* ---------- Temporizador de intenciones ---------- */
+.panel-temporizador[hidden], .temporizador [hidden] { display: none !important; }
+.temporizador {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.temporizador-nota {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+.temporizador-botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.temporizador-boton {
+  font-size: 17px;
+  padding: 10px 18px;
+  min-width: 84px;
+}
+.temporizador-reloj {
+  margin: 0;
+  font-size: clamp(44px, 12vw, 64px);
+  font-variant-numeric: tabular-nums;
+  color: var(--rubrica);
+  letter-spacing: 0.02em;
+}
+.temporizador-cancelar { font-size: 14px; }
+
+/* ---------- Elegir cómo rezar ---------- */
+.modo-caja {
+  max-width: 640px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.modo-caja .portada-eyebrow { margin: 0; }
+.modo-titulo {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 34px);
+}
+.modo-caja .btn-texto { align-self: center; }
+
+/* ---------- Leer uno mismo ---------- */
+#pantalla-lectura { padding-left: 0; padding-right: 0; }
+.lectura-encabezado {
+  position: sticky;
+  top: 0;
+  background: var(--papel);
+  z-index: 2;
+  border-bottom: 1px solid var(--linea);
+}
+.lectura-cuerpo {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 24px 10px;
+  font-size: clamp(18px, 2.4vw, 21px);
+  line-height: 1.55;
+}
+.lectura-cuerpo p { margin: 0 0 14px; white-space: pre-wrap; }
+.lec-antetitulo {
+  text-align: center;
+  font-style: italic;
+  color: var(--rubrica);
+  font-size: 15px;
+}
+.lec-titulo {
+  margin: 30px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--rubrica);
+}
+.lec-marca { color: var(--rubrica); font-weight: 600; }
+.lectura-cuerpo .lec-respuesta { font-weight: 600; }
+.lectura-cuerpo .lec-antifona { font-style: italic; }
+.lec-audio { width: 100%; margin: 0 0 14px; }
+.lec-temporizador { margin: 6px 0 22px; padding: 16px; border: 1px solid var(--linea); border-radius: 6px; }
+.lec-temporizador.temporizador { margin-top: 0; }
+.lec-destacado { background: rgba(134, 35, 35, 0.08); transition: background 0.6s ease; }
+.lectura-fin {
+  max-width: 640px;
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 0 24px;
+  display: flex;
+}

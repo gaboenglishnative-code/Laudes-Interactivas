@@ -57,8 +57,60 @@
     'salmo-56-oracion-matutina-de-un-afligido': 'audios/salmo-56.mp3',
     'salmo-62-2-9-el-alma-sedienta-de-dios': 'audios/salmo-62.mp3',
     'salmo-8-majestad-del-senor-y-dignidad-del-hombre': 'audios/salmo-8.mp3',
-    'salmo-99-alegria-de-los-que-entran-en-el-templo': 'audios/salmo-99.mp3'
+    'salmo-99-alegria-de-los-que-entran-en-el-templo': 'audios/salmo-99.mp3',
+
+    // Cantos del Camino Neocatecumenal (Resucitó) que corresponden a
+    // salmos y cánticos de Laudes y Vísperas que todavía no tenían
+    // canción. Están listos aquí con el nombre de archivo que les toca:
+    // basta con subir el mp3 a la carpeta audios/ con ESE nombre y la
+    // app lo empieza a usar sola. Mientras el archivo no exista, el
+    // salmo se sigue leyendo con la voz, como siempre (ver
+    // existeAudioIncluido). Resucitó numera los salmos como la Biblia
+    // hebrea y pone entre paréntesis la numeración de la liturgia: el
+    // "Sal 65 (64)" del cantoral es aquí el Salmo 64.
+    // Laudes
+    'salmo-64-solemne-accion-de-gracias': 'audios/salmo-64.mp3',                       // A ti, Señor, se debe la alabanza
+    'salmo-83-anoranza-del-templo': 'audios/salmo-83.mp3',                             // Qué amables son tus moradas
+    'salmo-86-himno-a-jerusalen-madre-de-todos-los-pueblos': 'audios/salmo-86.mp3',    // Sión, madre de todos los pueblos
+    'salmo-92-gloria-del-dios-creador': 'audios/salmo-92.mp3',                         // Viene el Señor
+    'salmo-142-1-11-lamentacion-y-suplica-ante-la-angustia': 'audios/salmo-142.mp3',   // Tú que eres fiel
+    'salmo-148-alabanza-del-dios-creador': 'audios/salmo-148.mp3',                     // Alabad al Señor en el cielo
+    'cantico-accion-de-gracias-del-pueblo-salvado-is-12-1-6': 'audios/cantico-isaias-12.mp3', // Gritad jubilosos
+    // Vísperas
+    'salmo-10-el-senor-esperanza-del-justo': 'audios/salmo-10.mp3',                    // Si me he refugiado en el Señor
+    'salmo-15-cristo-y-sus-miembros-esperan-la-resurreccion': 'audios/salmo-15.mp3',   // Me enseñarás el camino de la vida
+    'salmo-31-accion-de-gracias-de-un-pecador-perdonado': 'audios/salmo-31.mp3',       // Te he manifestado mi pecado
+    'salmo-109-1-5-7-el-mesias-rey-y-sacerdote': 'audios/salmo-109.mp3',               // Dice el Señor a mi Señor
+    'salmo-113-a-israel-librado-de-egipto-las-maravillas-del-exodo': 'audios/salmo-113a.mp3', // Cuando Israel salió de Egipto
+    'salmo-115-accion-de-gracias-en-el-templo': 'audios/salmo-115.mp3',                // Amo al Señor
+    'salmo-121-la-ciudad-santa-de-jerusalen': 'audios/salmo-121.mp3',                  // Por el amor de mis amigos
+    'salmo-122-el-senor-esperanza-del-pueblo': 'audios/salmo-122.mp3',                 // A ti levanto mis ojos
+    'salmo-125-dios-alegria-y-esperanza-nuestra': 'audios/salmo-125.mp3',              // Cuando el Señor
+    'salmo-126-el-esfuerzo-humano-es-inutil-sin-dios': 'audios/salmo-126.mp3',         // Si el Señor no construye la casa
+    'salmo-129-desde-lo-hondo-a-ti-grito-senor': 'audios/salmo-129.mp3',               // De profundis
+    'salmo-130-como-un-nino-israel-se-abandono-en-los-brazos-de-dios': 'audios/salmo-130.mp3', // Oh Señor, mi corazón ya no es ambicioso
+    'salmo-136-1-6-junto-a-los-canales-de-babilonia': 'audios/salmo-136.mp3',          // Babilonia criminal
+    'salmo-137-himno-de-accion-de-gracias-de-un-rey': 'audios/salmo-137.mp3',          // Delante de los ángeles
+    'salmo-140-1-9-oracion-ante-el-peligro': 'audios/salmo-140.mp3',                   // Te estoy llamando, Señor
+    'salmo-141-oracion-del-hombre-abandonado-tu-eres-mi-refugio': 'audios/salmo-141.mp3', // A ti, Señor, en mi clamor imploro
+    'cantico-de-maria-alegria-del-alma-en-el-senor-lc-1-46-55': 'audios/magnificat.mp3', // Magníficat
+    'cantico-el-plan-divino-de-salvacion-ef-1-3-10': 'audios/cantico-efesios-1.mp3',   // Bendito sea Dios
+    'cantico-cristo-siervo-de-dios-en-su-misterio-pascual-flp-2-6-11': 'audios/cantico-filipenses-2.mp3', // Himno a la kénosis
+    'cantico-himno-a-dios-creador-ap-4-11-5-9-10-12': 'audios/cantico-apocalipsis-4-5.mp3' // Eres digno de tomar el libro
   };
+
+  // ¿Ya está subido el mp3 de esta canción? Solo un "no existe" claro
+  // (404) la descarta; sin conexión se da por buena, como antes, para no
+  // perder las canciones que ya funcionaban en la app instalada.
+  const existenciaAudios = {};
+  function existeAudioIncluido(url) {
+    if (!(url in existenciaAudios)) {
+      existenciaAudios[url] = fetch(url, { method: 'HEAD', cache: 'no-cache' })
+        .then((r) => r.status !== 404)
+        .catch(() => true);
+    }
+    return existenciaAudios[url];
+  }
 
   // ---------------------------------------------------------------------
   // Guardado local de audios propios (IndexedDB — vive en el dispositivo,
@@ -127,7 +179,7 @@
       }
 
       const predeterminado = voz.cantarIncluidas && AUDIOS_PREDETERMINADOS[paso.pieza.slug];
-      if (predeterminado) {
+      if (predeterminado && await existeAudioIncluido(predeterminado)) {
         paso.pieza.audioURL = predeterminado;
         paso.pieza.audioNombre = null;
         paso.pieza.esPredeterminado = true;
@@ -211,6 +263,7 @@
           alEmpezar: () => {
             voz.ultimoMotor = 'fish';
             if (opciones.alEmpezar) opciones.alEmpezar();
+            if (window.Karaoke && opciones.rango) window.Karaoke.seguirAudio(opciones.rango);
           }
         })
         .then(() => { if (alTerminar) alTerminar(); })
@@ -222,17 +275,17 @@
           voz.ultimoMotor = 'sistema';
           if (opciones.alEmpezar) opciones.alEmpezar();
           actualizarTextoEstadoVoz();
-          hablarConNavegador(texto, alTerminar);
+          hablarConNavegador(texto, alTerminar, opciones.rango);
         });
       return;
     }
 
     voz.ultimoMotor = 'sistema';
     if (opciones.alEmpezar) opciones.alEmpezar();
-    hablarConNavegador(texto, alTerminar);
+    hablarConNavegador(texto, alTerminar, opciones.rango);
   }
 
-  function hablarConNavegador(texto, alTerminar) {
+  function hablarConNavegador(texto, alTerminar, rango) {
     if (!('speechSynthesis' in window)) {
       if (alTerminar) alTerminar();
       return;
@@ -258,6 +311,17 @@
 
     utter.onend = resolver;
     utter.onerror = resolver;
+
+    // Karaoke: el navegador avisa en qué palabra va. Mientras no avise
+    // (hay voces que nunca lo hacen), se estima por tiempo.
+    const K = window.Karaoke;
+    if (K && rango) {
+      utter.onstart = () => K.seguirPorTiempo(rango, (texto.length / 13) / (voz.tasa || 1));
+      utter.onboundary = (e) => {
+        if (e.name && e.name !== 'word') return;
+        K.enCaracter(rango, texto, e.charIndex);
+      };
+    }
 
     // Vigilante: la voz del sistema en Android (sobre todo con audífonos
     // Bluetooth) a veces nunca avisa que terminó, y la app se quedaba
@@ -342,6 +406,8 @@
 
     let i = 0;
     let empezado = false;
+    const K = window.Karaoke;
+    if (K && estado.pasos[estado.indice] === paso) K.reiniciar();
 
     // Un bloque entero tarda un momento en generarse la primera vez (la
     // segunda ya está en caché y suena al instante). Mejor decirlo que
@@ -376,6 +442,11 @@
 
       const indice = i;
       const trozo = trozos[i++];
+      const rango = K ? K.rangoDe(trozo) : null;
+      const alAcabar = () => {
+        if (K && rango && estado.pasos[estado.indice] === paso) K.completar(rango);
+        siguiente();
+      };
 
       // Si el bloque fue tan largo que hubo que partirlo, se va pidiendo
       // el siguiente pedazo mientras suena este.
@@ -391,14 +462,21 @@
       if (url) {
         cuandoMicLibre(() => {
           window.VozPrevia
-            .hablar(url, { velocidad: voz.tasa, alEmpezar: () => { voz.ultimoMotor = 'pregenerado'; alEmpezar(); } })
-            .then(siguiente)
-            .catch(() => hablar(trozo, siguiente, { alEmpezar }));
+            .hablar(url, {
+              velocidad: voz.tasa,
+              alEmpezar: () => {
+                voz.ultimoMotor = 'pregenerado';
+                alEmpezar();
+                if (K && rango) K.seguirAudio(rango);
+              }
+            })
+            .then(alAcabar)
+            .catch(() => hablar(trozo, alAcabar, { alEmpezar, rango }));
         });
         return;
       }
 
-      hablar(trozo, siguiente, { alEmpezar });
+      hablar(trozo, alAcabar, { alEmpezar, rango });
     }
 
     siguiente();
@@ -544,6 +622,7 @@
       }
       rec.textoSesion = oido;
 
+      if (t.alOir) { try { t.alOir(t.acumulado + ' ' + oido); } catch (e) { /* nada */ } }
       if (coincideSuficiente(t.texto, t.acumulado + ' ' + oido)) confirmarTurno(t);
     };
 
@@ -674,7 +753,11 @@
   function escucharTurno(textoEsperado, alConfirmar) {
     if (!voz.reconocerVoz || !SOPORTA_RECONOCIMIENTO) return;
 
-    rec.turno = { id: ++rec.contador, texto: textoEsperado, alConfirmar: alConfirmar, acumulado: '' };
+    // Lo que ya se le oyó decir se va marcando en pantalla, como karaoke.
+    const alOir = window.Karaoke
+      ? (dicho) => window.Karaoke.marcarOidas(dicho, palabrasParecidas)
+      : null;
+    rec.turno = { id: ++rec.contador, texto: textoEsperado, alConfirmar: alConfirmar, acumulado: '', alOir: alOir };
     rec.reintentos = 0;
     if (el.indicadorEscucha) el.indicadorEscucha.hidden = false;
 
@@ -763,6 +846,18 @@
     error: document.getElementById('pantalla-error'),
     opciones: document.getElementById('pantalla-opciones'),
     oracion: document.getElementById('pantalla-oracion'),
+    modo: document.getElementById('pantalla-modo'),
+    lectura: document.getElementById('pantalla-lectura'),
+
+    modoHora: document.getElementById('modo-hora'),
+    btnModoGuiado: document.getElementById('btn-modo-guiado'),
+    btnModoLeer: document.getElementById('btn-modo-leer'),
+    btnVolverModo: document.getElementById('btn-volver-modo'),
+    lecturaTitulo: document.getElementById('lectura-titulo'),
+    lecturaCuerpo: document.getElementById('lectura-cuerpo'),
+    btnSalirLectura: document.getElementById('btn-salir-lectura'),
+    btnFinLectura: document.getElementById('btn-fin-lectura'),
+    panelTemporizador: document.getElementById('panel-temporizador'),
 
     campoFecha: document.getElementById('campo-fecha'),
     btnHoy: document.getElementById('btn-hoy'),
@@ -821,13 +916,16 @@
     pasos: [],
     indice: 0,
     horaActual: null,
-    diaPreparado: false
+    diaPreparado: false,
+    modo: 'guiado'          // 'guiado' (con voz) o 'leer' (uno mismo, sin voz)
   };
 
   function mostrarPantalla(pantalla) {
-    for (const p of [el.inicio, el.carga, el.error, el.opciones, el.oracion]) {
+    for (const p of [el.inicio, el.carga, el.error, el.opciones, el.oracion, el.modo, el.lectura]) {
       p.hidden = p !== pantalla;
     }
+    if (pantalla !== el.oracion && pantalla !== el.lectura) cancelarTemporizador();
+    window.scrollTo(0, 0);
   }
 
   // ---------------------------------------------------------------------
@@ -847,7 +945,7 @@
         </span>
         <span class="hora-flecha" aria-hidden="true">→</span>
       `;
-      boton.addEventListener('click', () => iniciarOracion(hora));
+      boton.addEventListener('click', () => elegirModo(hora));
       el.listaHoras.appendChild(boton);
     }
   }
@@ -868,6 +966,33 @@
   // ---------------------------------------------------------------------
   // Carga y arranque de una hora
   // ---------------------------------------------------------------------
+
+  // Al tocar una hora se pregunta cómo rezarla: con la voz guiada (lo de
+  // siempre) o leyéndola uno mismo, todo de corrido y sin voz.
+  let horaPorElegir = null;
+
+  function elegirModo(hora) {
+    horaPorElegir = hora;
+    el.modoHora.textContent = hora.nombre;
+    // La última forma elegida queda de primera, a la mano.
+    let ultimo = 'guiado';
+    try { ultimo = localStorage.getItem('rezar_modo') || 'guiado'; } catch (e) { /* nada */ }
+    const lista = el.btnModoGuiado.parentElement;
+    if (ultimo === 'leer') lista.insertBefore(el.btnModoLeer, el.btnModoGuiado);
+    else lista.insertBefore(el.btnModoGuiado, el.btnModoLeer);
+    mostrarPantalla(el.modo);
+  }
+
+  function arrancarConModo(modo) {
+    if (!horaPorElegir) return;
+    estado.modo = modo;
+    try { localStorage.setItem('rezar_modo', modo); } catch (e) { /* nada */ }
+    iniciarOracion(horaPorElegir);
+  }
+
+  el.btnModoGuiado.addEventListener('click', () => arrancarConModo('guiado'));
+  el.btnModoLeer.addEventListener('click', () => arrancarConModo('leer'));
+  el.btnVolverModo.addEventListener('click', () => mostrarPantalla(el.inicio));
 
   async function iniciarOracion(hora) {
     estado.horaActual = hora;
@@ -923,6 +1048,12 @@
 
   async function mostrarPasosListos(hora, pasos) {
     await cargarAudiosDePasos(pasos);
+
+    if (estado.modo === 'leer') {
+      estado.pasos = pasos;
+      mostrarLectura(hora, pasos);
+      return;
+    }
 
     estado.pasos = pasos;
     estado.indice = L.primerPasoQueSeReza(pasos);
@@ -980,6 +1111,8 @@
   function mostrarPaso() {
     detenerVoz();
     detenerEscucha();
+    cancelarTemporizador();
+    el.panelTemporizador.hidden = true;
     el.piezaAudio.hidden = true;
     el.piezaAsignar.hidden = true;
     el.reproductorPieza.pause();
@@ -988,6 +1121,7 @@
     if (estado.indice >= estado.pasos.length) {
       el.etiqueta.textContent = 'Fin';
       el.texto.classList.remove('es-titulo');
+      if (window.Karaoke) window.Karaoke.apagar(el.texto);
       el.texto.textContent = `${estado.horaActual.nombre} ha terminado.`;
       el.estado.textContent = '';
       el.estado.classList.remove('es-turno');
@@ -1005,7 +1139,14 @@
     restaurarBotonEscuchar();
     actualizarMetadatosMedios(paso);
     el.etiqueta.textContent = paso.etiqueta;
-    el.texto.textContent = paso.texto;
+    // Todo lo que se dice en voz alta (o le toca decir a uno) se pinta
+    // palabra por palabra para el resaltado tipo karaoke.
+    if (window.Karaoke && paso.tipo !== 'titulo') {
+      window.Karaoke.pintar(el.texto, paso.texto);
+    } else {
+      if (window.Karaoke) window.Karaoke.apagar(el.texto);
+      el.texto.textContent = paso.texto;
+    }
     el.texto.classList.toggle('es-titulo', paso.tipo === 'titulo');
     el.btnEscuchar.hidden = paso.tipo === 'titulo';
     actualizarProgreso();
@@ -1034,6 +1175,9 @@
         if (estado.pasos[estado.indice] !== paso) return;
         el.estado.textContent = 'Repite la antífona';
         el.estado.classList.add('es-turno');
+        // Si va a escuchar, se borra lo marcado por la voz para que se
+        // vaya llenando con lo que uno dice.
+        if (window.Karaoke && voz.reconocerVoz && SOPORTA_RECONOCIMIENTO) window.Karaoke.reiniciar();
         escucharTurno(paso.texto, () => {
           if (estado.pasos[estado.indice] === paso) avanzar();
         });
@@ -1043,6 +1187,17 @@
 
     if (paso.tipo === 'titulo' && paso.pieza) {
       mostrarPasoPieza(paso);
+      return;
+    }
+
+    if (paso.tipo === 'titulo' && esIntencionesLibres(paso)) {
+      el.estado.textContent = '';
+      el.estado.classList.remove('es-turno');
+      el.btnContinuar.textContent = 'Saltar';
+      el.panelTemporizador.hidden = false;
+      armarTemporizador(el.panelTemporizador, () => {
+        if (estado.pasos[estado.indice] === paso) avanzar();
+      });
       return;
     }
 
@@ -1084,8 +1239,227 @@
   function salir() {
     detenerVoz();
     detenerEscucha();
+    cancelarTemporizador();
     mostrarPantalla(el.inicio);
   }
+
+  // ---------------------------------------------------------------------
+  // Intenciones libres: temporizador de 5, 10 o 15 minutos
+  //
+  // En las Preces, la liturgia dice "Se pueden añadir algunas intenciones
+  // libres". Ahí aparecen tres botones para darse ese tiempo en silencio;
+  // al acabarse suena una campanita y la oración sigue sola. Quien no lo
+  // quiera usar, sigue con "Saltar" (en la voz guiada) o simplemente
+  // continúa leyendo.
+  // ---------------------------------------------------------------------
+
+  const RE_INTENCIONES = /intenciones\s+libres/i;
+  const MINUTOS_TEMPORIZADOR = [5, 10, 15];
+
+  function esIntencionesLibres(paso) {
+    return !!paso && paso.tipo === 'titulo' && RE_INTENCIONES.test(paso.texto || '');
+  }
+
+  const temporizador = { intervalo: null, bloqueoPantalla: null, nodo: null };
+
+  function formatoReloj(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(total / 60);
+    const sgs = String(total % 60).padStart(2, '0');
+    return m + ':' + sgs;
+  }
+
+  // Una campanita suave hecha en el momento (sin archivos de audio).
+  function campanita() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [0, 1.1].forEach((retraso) => {
+        [[880, 0.22], [1320, 0.08], [1760, 0.05]].forEach(([frec, vol]) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.value = frec;
+          const t0 = ctx.currentTime + retraso;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+          o.connect(g).connect(ctx.destination);
+          o.start(t0);
+          o.stop(t0 + 2.5);
+        });
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) { /* nada */ } }, 4500);
+    } catch (e) { /* sin audio: se sigue igual */ }
+  }
+
+  async function mantenerPantallaEncendida() {
+    try {
+      if ('wakeLock' in navigator) temporizador.bloqueoPantalla = await navigator.wakeLock.request('screen');
+    } catch (e) { /* no es crítico */ }
+  }
+
+  function soltarPantalla() {
+    try { if (temporizador.bloqueoPantalla) temporizador.bloqueoPantalla.release(); } catch (e) { /* nada */ }
+    temporizador.bloqueoPantalla = null;
+  }
+
+  function cancelarTemporizador() {
+    clearInterval(temporizador.intervalo);
+    temporizador.intervalo = null;
+    soltarPantalla();
+    if (temporizador.nodo) temporizador.nodo.classList.remove('corriendo');
+  }
+
+  // Arma los botones dentro de "contenedor". alTerminar se llama solo si
+  // el temporizador llega a cero (no si se cancela).
+  function armarTemporizador(contenedor, alTerminar, textoInvitacion) {
+    const INVITACION = textoInvitacion ||
+      'Tómate un tiempo para tus intenciones. Al terminar, la oración sigue sola.';
+    cancelarTemporizador();
+    contenedor.innerHTML = '';
+    contenedor.classList.add('temporizador');
+    temporizador.nodo = contenedor;
+
+    const nota = document.createElement('p');
+    nota.className = 'temporizador-nota';
+    nota.textContent = INVITACION;
+
+    const fila = document.createElement('div');
+    fila.className = 'temporizador-botones';
+
+    const reloj = document.createElement('p');
+    reloj.className = 'temporizador-reloj';
+    reloj.setAttribute('aria-live', 'off');
+    reloj.hidden = true;
+
+    const cancelar = document.createElement('button');
+    cancelar.type = 'button';
+    cancelar.className = 'btn-link temporizador-cancelar';
+    cancelar.textContent = 'Cancelar temporizador';
+    cancelar.hidden = true;
+
+    function volverABotones() {
+      cancelarTemporizador();
+      reloj.hidden = true;
+      cancelar.hidden = true;
+      fila.hidden = false;
+      nota.textContent = INVITACION;
+    }
+
+    MINUTOS_TEMPORIZADOR.forEach((min) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-texto temporizador-boton';
+      b.textContent = min + ' min';
+      b.addEventListener('click', () => {
+        cancelarTemporizador();
+        const fin = Date.now() + min * 60 * 1000;
+        fila.hidden = true;
+        reloj.hidden = false;
+        cancelar.hidden = false;
+        contenedor.classList.add('corriendo');
+        nota.textContent = 'Tiempo para tus intenciones';
+        reloj.textContent = formatoReloj(fin - Date.now());
+        mantenerPantallaEncendida();
+        temporizador.intervalo = setInterval(() => {
+          const falta = fin - Date.now();
+          reloj.textContent = formatoReloj(falta);
+          if (falta <= 0) {
+            volverABotones();
+            campanita();
+            setTimeout(alTerminar, 1200);
+          }
+        }, 250);
+      });
+      fila.appendChild(b);
+    });
+
+    cancelar.addEventListener('click', volverABotones);
+
+    contenedor.append(nota, fila, reloj, cancelar);
+  }
+
+  // Si el celular apaga la pantalla, el permiso de mantenerla encendida se
+  // pierde; al volver se pide otra vez si el temporizador sigue andando.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && temporizador.intervalo) mantenerPantallaEncendida();
+  });
+
+  // ---------------------------------------------------------------------
+  // Leer uno mismo: toda la hora en una sola página, como en el
+  // breviario, sin voz ni micrófono.
+  // ---------------------------------------------------------------------
+
+  function mostrarLectura(hora, pasos) {
+    detenerVoz();
+    detenerEscucha();
+    el.lecturaTitulo.textContent = hora.nombre;
+    el.lecturaCuerpo.innerHTML = '';
+
+    const inicio = L.primerPasoQueSeReza(pasos);
+    const marcas = { voz: 'V.', respuesta: 'R.', antifona: 'Ant.' };
+
+    pasos.forEach((paso, i) => {
+      // Los títulos de antes de empezar ("LAUDES", "(Oración de la
+      // mañana)") se muestran como encabezado discreto.
+      if (paso.tipo === 'titulo') {
+        const h = document.createElement(i < inicio ? 'p' : 'h3');
+        h.className = i < inicio ? 'lec-antetitulo' : 'lec-titulo';
+        h.textContent = paso.texto;
+        el.lecturaCuerpo.appendChild(h);
+
+        if (paso.pieza && paso.pieza.audioURL) {
+          const a = document.createElement('audio');
+          a.controls = true;
+          a.preload = 'none';
+          a.src = paso.pieza.audioURL;
+          a.className = 'lec-audio';
+          el.lecturaCuerpo.appendChild(a);
+        }
+
+        if (esIntencionesLibres(paso)) {
+          const caja = document.createElement('div');
+          caja.className = 'lec-temporizador';
+          el.lecturaCuerpo.appendChild(caja);
+          armarTemporizador(caja, () => {
+            // "Continúa a la siguiente parte": se lleva la vista a lo que
+            // sigue después de las intenciones.
+            const siguiente = caja.nextElementSibling;
+            if (siguiente) {
+              siguiente.classList.add('lec-destacado');
+              siguiente.scrollIntoView({ block: 'center', behavior: 'smooth' });
+              setTimeout(() => siguiente.classList.remove('lec-destacado'), 4000);
+            }
+          }, 'Tómate un tiempo para tus intenciones. Al terminar sonará una campanita y te llevo a lo que sigue.');
+        }
+        return;
+      }
+
+      const p = document.createElement('p');
+      p.className = 'lec-' + paso.tipo;
+      if (marcas[paso.tipo]) {
+        const m = document.createElement('span');
+        m.className = 'lec-marca';
+        m.textContent = marcas[paso.tipo] + ' ';
+        p.appendChild(m);
+      }
+      p.appendChild(document.createTextNode(paso.texto));
+      el.lecturaCuerpo.appendChild(p);
+    });
+
+    mostrarPantalla(el.lectura);
+  }
+
+  function salirDeLectura() {
+    cancelarTemporizador();
+    el.lecturaCuerpo.querySelectorAll('audio').forEach((a) => { try { a.pause(); } catch (e) { /* nada */ } });
+    mostrarPantalla(el.inicio);
+  }
+
+  el.btnSalirLectura.addEventListener('click', salirDeLectura);
+  el.btnFinLectura.addEventListener('click', salirDeLectura);
 
   // ---------------------------------------------------------------------
   // Piezas cantables: reproducir el audio propio, o si no hay, ofrecer
@@ -1160,7 +1534,8 @@
     const paso = pasoPiezaActual();
     if (!paso) return;
     await borrarAudio(paso.pieza.slug);
-    const predeterminado = voz.cantarIncluidas && AUDIOS_PREDETERMINADOS[paso.pieza.slug];
+    let predeterminado = voz.cantarIncluidas && AUDIOS_PREDETERMINADOS[paso.pieza.slug];
+    if (predeterminado && !(await existeAudioIncluido(predeterminado))) predeterminado = null;
     paso.pieza.audioURL = predeterminado || null;
     paso.pieza.audioNombre = null;
     paso.pieza.esPredeterminado = !!predeterminado;
