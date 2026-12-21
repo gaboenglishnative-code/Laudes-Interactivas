@@ -173,3 +173,19 @@ jobs:
       - name: Publicar en GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+  # GitHub apaga solas las tareas programadas de un repositorio público
+  # si pasan 60 días sin ningún cambio subido (eso pasó el 28 de
+  # noviembre de 2026: la app volvió a la voz del sistema). Este paso
+  # vuelve a "encender" la tarea cada noche, lo que reinicia ese
+  # contador sin tener que subir nada.
+  mantener-encendida:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Evitar que GitHub apague la tarea por inactividad
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/voz-del-dia.yml/enable"
