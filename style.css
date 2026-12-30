@@ -165,6 +165,8 @@ input:focus-visible {
   color: var(--tinta);
 }
 
+.hora-item[hidden] { display: none; }
+
 .hora-item:first-child { border-top: 1px solid var(--linea); }
 
 .hora-item:hover .hora-nombre,

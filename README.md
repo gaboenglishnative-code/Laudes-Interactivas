@@ -188,7 +188,9 @@ Quien prefiera oír esos salmos leídos puede apagarlo en Ajustes:
 - **Dos formas de rezar.** Al tocar una hora, la app pregunta: "Con voz
   guiada" (paso a paso, como siempre) o "Leer yo mismo" (toda la hora en
   una página, como en el breviario, sin voz). La última elegida queda de
-  primera.
+  primera. En el Oficio de Lectura hay una tercera: "Solo las dos
+  lecturas", en la que la voz lee la primera y la segunda lectura
+  (referencia y texto, sin responsorios) de corrido, y nada más.
 - **Karaoke.** Con la voz guiada, la palabra que se está diciendo se
   marca en rojo y lo ya dicho queda en tinta plena (`karaoke.js`). Con
   la voz preparada del día se estima por el tiempo del mp3; con la voz

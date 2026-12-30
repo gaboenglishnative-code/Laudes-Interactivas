@@ -852,6 +852,7 @@
     modoHora: document.getElementById('modo-hora'),
     btnModoGuiado: document.getElementById('btn-modo-guiado'),
     btnModoLeer: document.getElementById('btn-modo-leer'),
+    btnModoLecturas: document.getElementById('btn-modo-lecturas'),
     btnVolverModo: document.getElementById('btn-volver-modo'),
     lecturaTitulo: document.getElementById('lectura-titulo'),
     lecturaCuerpo: document.getElementById('lectura-cuerpo'),
@@ -917,7 +918,8 @@
     indice: 0,
     horaActual: null,
     diaPreparado: false,
-    modo: 'guiado'          // 'guiado' (con voz) o 'leer' (uno mismo, sin voz)
+    modo: 'guiado'          // 'guiado' (con voz), 'leer' (uno mismo, sin voz) o
+                            // 'lecturas' (Oficio de Lectura: la voz lee solo las dos lecturas)
   };
 
   function mostrarPantalla(pantalla) {
@@ -980,18 +982,54 @@
     const lista = el.btnModoGuiado.parentElement;
     if (ultimo === 'leer') lista.insertBefore(el.btnModoLeer, el.btnModoGuiado);
     else lista.insertBefore(el.btnModoGuiado, el.btnModoLeer);
+
+    // "Solo las dos lecturas" existe únicamente en el Oficio de Lectura.
+    const esOficio = hora.id === 'oficio';
+    el.btnModoLecturas.hidden = !esOficio;
+    let ultimoOficio = 'guiado';
+    try { ultimoOficio = localStorage.getItem('rezar_modo_oficio') || 'guiado'; } catch (e) { /* nada */ }
+    if (esOficio && ultimoOficio === 'lecturas') lista.insertBefore(el.btnModoLecturas, lista.firstElementChild);
+    else lista.insertBefore(el.btnModoLecturas, el.btnModoLeer);
     mostrarPantalla(el.modo);
   }
 
   function arrancarConModo(modo) {
     if (!horaPorElegir) return;
     estado.modo = modo;
-    try { localStorage.setItem('rezar_modo', modo); } catch (e) { /* nada */ }
+    try {
+      if (modo !== 'lecturas') localStorage.setItem('rezar_modo', modo);
+      if (horaPorElegir.id === 'oficio') localStorage.setItem('rezar_modo_oficio', modo);
+    } catch (e) { /* nada */ }
     iniciarOracion(horaPorElegir);
   }
 
   el.btnModoGuiado.addEventListener('click', () => arrancarConModo('guiado'));
   el.btnModoLeer.addEventListener('click', () => arrancarConModo('leer'));
+  el.btnModoLecturas.addEventListener('click', () => arrancarConModo('lecturas'));
+
+  // Oficio de Lectura, "solo las dos lecturas": de cada lectura se toma la
+  // referencia ("Del libro de Ben Sirá…") y el texto, desde el título
+  // PRIMERA/SEGUNDA LECTURA hasta su responsorio. Los títulos de en medio
+  // no se dejan, para que la voz lea de corrido sin pedir "Continuar".
+  const RE_LECTURA_INICIO = /^(primera|segunda)\s+lectura\b/i;
+  const RE_LECTURA_FIN = /^(responsorio|segunda\s+lectura|oraci[oó]n|conclusi[oó]n|himno|te\s+deum|la parte que sigue)/i;
+
+  function soloLasLecturas(pasos) {
+    const salida = [];
+    let enLectura = null;
+    for (const paso of pasos) {
+      const texto = String(paso.texto || '').trim();
+      if (paso.tipo === 'titulo' && RE_LECTURA_INICIO.test(texto)) {
+        enLectura = /^primera/i.test(texto) ? 'Primera lectura' : 'Segunda lectura';
+        continue;
+      }
+      if (!enLectura) continue;
+      if (paso.tipo === 'titulo' && RE_LECTURA_FIN.test(texto)) { enLectura = null; continue; }
+      if (paso.tipo !== 'lectura') continue;
+      salida.push(Object.assign({}, paso, { etiqueta: enLectura }));
+    }
+    return salida;
+  }
   el.btnVolverModo.addEventListener('click', () => mostrarPantalla(el.inicio));
 
   async function iniciarOracion(hora) {
@@ -1053,6 +1091,13 @@
       estado.pasos = pasos;
       mostrarLectura(hora, pasos);
       return;
+    }
+
+    if (estado.modo === 'lecturas') {
+      const lecturas = soloLasLecturas(pasos);
+      // Si algún día la fuente cambiara de forma y no se encontraran,
+      // mejor rezar el oficio completo que quedarse en blanco.
+      if (lecturas.length) pasos = lecturas;
     }
 
     estado.pasos = pasos;

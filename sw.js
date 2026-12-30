@@ -1,4 +1,4 @@
-const CACHE = 'modo-rezar-v11';
+const CACHE = 'modo-rezar-v12';
 
 const ARCHIVOS_SHELL = [
   './',
